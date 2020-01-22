@@ -4,8 +4,8 @@ Organize later
 
 ## Reference the JavaScript interop
 ```html
-@*<script src="_content/BlazorSize/blazorSize.js"></script>*@
-<script src="_content/BlazorSize/blazorSize.min.js"></script>
+    @*<script src="_content/BlazorPro.BlazorSize/blazorSize.js"></script>*@
+    <script src="_content/BlazorPro.BlazorSize/blazorSize.min.js"></script>
 ```
 
 ## Inject the service
