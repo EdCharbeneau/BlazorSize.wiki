@@ -1,1 +1,1 @@
-[Blazor Finance PWA](https://demos.telerik.com/blazor-financial-portfolio)
+1. [Blazor Finance PWA](https://demos.telerik.com/blazor-financial-portfolio)
