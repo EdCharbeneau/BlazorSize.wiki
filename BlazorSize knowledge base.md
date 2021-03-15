@@ -1,4 +1,4 @@
-# BlazorSize bnowledge base
+# BlazorSize knowledge base
 
 ## Why do I see a flash of small, medium, large, etc. content before a media query is detected?
 ## When I load the application on mobile, I see the switching from Unmatched view to Matched up to one second. Is this a rendering performance issue?
