@@ -304,3 +304,7 @@ Add the JavaScript interop to your application's index.html or _hosts.cshtml
     <!--<script src="_content/BlazorPro.BlazorSize/blazorSize.js" type="module"></script>-->
     <script src="_content/BlazorPro.BlazorSize/blazorSize.min.js"></script>
 ```
+
+<style>
+ summary { padding: 10px; border: 1px solid; border-radius: 10px; }
+</style>
