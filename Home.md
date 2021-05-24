@@ -294,11 +294,12 @@ else
 
 ## Reference the JavaScript interop
 
-** .NET 3.x is not supported by BlazorSize 5.0 or higher **
+**.NET 3.x is not supported by BlazorSize 5.0 or higher**
 
-** This is only needed for .NET 3.2 or below **
+**This is only needed for .NET 3.2 or below**
 
 Add the JavaScript interop to your application's index.html or _hosts.cshtml
+
 ```html
     <!--<script src="_content/BlazorPro.BlazorSize/blazorSize.js" type="module"></script>-->
     <script src="_content/BlazorPro.BlazorSize/blazorSize.min.js"></script>
