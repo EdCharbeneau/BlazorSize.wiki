@@ -272,6 +272,7 @@ else
 ```
 ## Reference the JavaScript interop
 
+**.NET 3.x is not supported by BlazorSize 5.0 or higher **
 **This is only needed for .NET 3.2 or below**
 
 Add the JavaScript interop to your application's index.html or _hosts.cshtml
