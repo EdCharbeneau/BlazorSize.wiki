@@ -4,9 +4,6 @@ BlazorSize was designed to allow Razor Components to implement adaptive renderin
 
 ## Add the NuGet package 
 
-<details>
-<summary></summary>
-
 **Package Manager**
 ```bash
 Install-Package BlazorPro.BlazorSize 
@@ -20,8 +17,6 @@ dotnet add package BlazorPro.BlazorSize
 ```html
 <PackageReference Include="BlazorPro.BlazorSize" Version="3.*" />
 ```
-
-</details>
 
 ## Import the namespace
 
@@ -66,6 +61,10 @@ Add a MediaQueryList to your application's main layout or root. The MediaQueryLi
 
 Using the @bind-Matches directive we can easily bind to a browser's media query and respond to it.
 
+<details>
+<summary>See Example</summary>
+
+
 ```razor
 @if (IsSmall)
 {
@@ -97,9 +96,14 @@ else
 }
 ```
 
+</details>
+
 ### No-Code Templates
 
 The MediaQuery component can also use templates instead of the @bind directive. Templates are useful for swapping out UI bits when the screen size changes.
+
+<details>
+<summary>See Example</summary>
 
 ```razor
 
@@ -114,9 +118,14 @@ The MediaQuery component can also use templates instead of the @bind directive. 
 
 ```
 
+</details>
+
 ## Helpers
 
 Common media queries are already included as helpers to keep you out of the Bootstrap docs. Stay in your code longer and write cleaner statements too!
+
+<details>
+<summary>See Example</summary>
 
 ```csharp
 
@@ -178,6 +187,8 @@ IsBetweenMediumAndLargeOnly = await listener.MatchMedia(BetweenMediumAndLargeOnl
 
 ```
 
+</details>
+
 ## Listening for the Resize event
 
 The ResizeListener is a service that allows your application to listen for the browser's resize event. The ResizeListener is a throttled to improve performance and can be adjusted thru configuration. If you only need to respond the user's device or screen size the **MediaQueryList & MediaQuery** components provide a **more performant** experience.
@@ -200,6 +211,9 @@ services.AddScoped<ResizeListener>();
 ### Usage
 
 This example shows how to get the browsers width/height and check for media query matches. Depending on the matched media query the view can toggle between two components WeatherGrid or WeatherCards.
+
+<details>
+<summary>See Example</summary>
 
 ```razor
 @inject IResizeListener listener
@@ -275,11 +289,14 @@ else
 
 }
 ```
+
+</details>
+
 ## Reference the JavaScript interop
 
 ** .NET 3.x is not supported by BlazorSize 5.0 or higher **
 
-**This is only needed for .NET 3.2 or below**
+** This is only needed for .NET 3.2 or below **
 
 Add the JavaScript interop to your application's index.html or _hosts.cshtml
 ```html
