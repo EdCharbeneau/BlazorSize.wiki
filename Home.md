@@ -62,7 +62,7 @@ Add a MediaQueryList to your application's main layout or root. The MediaQueryLi
 Using the @bind-Matches directive we can easily bind to a browser's media query and respond to it.
 
 <details>
-<summary style="padding: 10px; border: 1px solid; border-radius: 10px;">See Example</summary>
+<summary >See Example</summary>
 
 
 ```razor
@@ -103,7 +103,7 @@ else
 The MediaQuery component can also use templates instead of the @bind directive. Templates are useful for swapping out UI bits when the screen size changes.
 
 <details>
-<summary style="padding: 10px; border: 1px solid; border-radius: 10px;">See Example</summary>
+<summary >See Example</summary>
 
 ```razor
 
@@ -125,7 +125,7 @@ The MediaQuery component can also use templates instead of the @bind directive. 
 Common media queries are already included as helpers to keep you out of the Bootstrap docs. Stay in your code longer and write cleaner statements too!
 
 <details>
-<summary style="padding: 10px; border: 1px solid; border-radius: 10px;">See Example</summary>
+<summary >See Example</summary>
 
 ```csharp
 
@@ -213,7 +213,7 @@ services.AddScoped<ResizeListener>();
 This example shows how to get the browsers width/height and check for media query matches. Depending on the matched media query the view can toggle between two components WeatherGrid or WeatherCards.
 
 <details>
-<summary style="padding: 10px; border: 1px solid; border-radius: 10px;">See Example</summary>
+<summary >See Example</summary>
 
 ```razor
 @inject IResizeListener listener
