@@ -116,3 +116,14 @@ else
 }
 
 ```
+
+## Migration from 3.1.0 => 3.2.1 broke ResizeListener DI
+### There is no registered service of type 'BlazorPro.BlazorSize.ResizeListener'.
+
+The type `ResizeListener` now uses the interface, `IResizeListener`.
+Please change the type ResizeListener in component code to the interface IResizeListener.
+
+Example: Foo.razor
+```razor
+@inject IResizeListener listener
+```
