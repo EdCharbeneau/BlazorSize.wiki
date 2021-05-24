@@ -4,6 +4,9 @@ BlazorSize was designed to allow Razor Components to implement adaptive renderin
 
 ## Add the NuGet package 
 
+<details>
+<summary></summary>
+
 **Package Manager**
 ```bash
 Install-Package BlazorPro.BlazorSize 
@@ -17,6 +20,8 @@ dotnet add package BlazorPro.BlazorSize
 ```html
 <PackageReference Include="BlazorPro.BlazorSize" Version="3.*" />
 ```
+
+</details>
 
 ## Import the namespace
 
