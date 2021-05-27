@@ -1,3 +1,5 @@
+Requires BlazorSize 5.0 +
+
 BlazorSize will use a FakeMediaQueryService for test cases.
 
 Example:
