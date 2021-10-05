@@ -15,7 +15,7 @@ dotnet add package BlazorPro.BlazorSize
 ```
 **.csproj**
 ```html
-<PackageReference Include="BlazorPro.BlazorSize" Version="5.*" />
+<PackageReference Include="BlazorPro.BlazorSize" Version="version-number" />
 ```
 
 ## Import the namespace
