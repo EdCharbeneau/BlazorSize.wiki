@@ -199,7 +199,10 @@ In startup.cs register ResizeListener with the applications service collection.
 
 
 ```razor
-services.AddScoped<ResizeListener>();
+services.AddScoped<IResizeListener, ResizeListener>();
+// OR
+// services.AddResizeListener();
+// OR with options
 //services.AddResizeListener(options =>
 //                            {
 //                                options.ReportRate = 300;
