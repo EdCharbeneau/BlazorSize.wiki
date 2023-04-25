@@ -123,7 +123,7 @@ BlazorSize supports any media query available. See [Using media queries for acce
 
 For example, BlazorSize can be used to detect the user's color preference by using the [`prefers-color-scheme` media type](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme). In the snippet below, the media query is used to set the application's CSS file at run time, thus setting the apps theme to light or dark depending on the operating system's settings. This technique can also be used with [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)` to disable animations for some users.
 
-```
+```razor
 @inherits LayoutComponentBase
 @using BlazorPro.BlazorSize
 
