@@ -117,6 +117,54 @@ else
 
 ```
 
+## Accessibility/MediaTypes Media Query Support
+
+BlazorSize supports any media query available. See [Using media queries for accessibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_Media_Queries_for_Accessibility) and [Media Types](https://developer.mozilla.org/en-US/docs/Web/CSS/@media#media_types)
+
+For example, BlazorSize can be used to detect the user's color preference by using the [`prefers-color-scheme` media type](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme). In the snippet below, the media query is used to set the application's CSS file at run time, thus setting the apps theme to light or dark depending on the operating system's settings. This technique can also be used with [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)` to disable animations for some users.
+
+```
+@inherits LayoutComponentBase
+@using BlazorPro.BlazorSize
+
+<HeadContent>
+    @if (isDark && isAutoTheme)
+    {
+        <link href="css/bootstrap/darkly.min.css" rel="stylesheet" />
+    } else
+    {
+        <link href="css/bootstrap/flatly.min.css" rel="stylesheet" />
+    }
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="HeadContentSample.styles.css" rel="stylesheet" />
+</HeadContent>
+
+<MediaQueryList>
+    <MediaQuery Media="(prefers-color-scheme: dark)" @bind-Matches="isDark" />
+    <h1>Is Contrast @isContrast</h1>
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <div class="top-row px-4">
+               <label for="theme-auto">Auto Detect Theme</label><input type="checkbox" @bind-value="isAutoTheme" />
+            </div>
+
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
+</MediaQueryList>
+
+@code {
+    bool isDark;
+    bool isAutoTheme;
+    bool isContrast;
+}```
+
 ## Migration from 3.1.0 => 3.2.1 broke ResizeListener DI
 ### There is no registered service of type 'BlazorPro.BlazorSize.ResizeListener'.
 
