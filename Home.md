@@ -42,6 +42,9 @@ The MediaQueryList is responsible for communicating with all MediaQuery componen
 
 1) Add a MediaQueryList to your application's root interactive component applied by the `@rendermode` parameter.
 
+<details>
+<summary >See Example</summary>
+
 For example, if the rendermode for the app is specified globally, the rendermode is set on the `<Router ...>` component instance in `App.razor`. Therefore, the MediaQueryList instance should be defined in `Router.razor`, or the root layout component (ex: MainLayout.razor).
 
 App.razor
@@ -61,6 +64,11 @@ Routes.razor
 </MediaQueryList>
 ```
 
+</details>
+
+<details>
+<summary >See Example</summary>
+
 2) For per-page / per-component render modes, the MediaQueryList must be added to each component includes a `@rendermode` directive. 
 
 Every page that as `@rendermode`:
@@ -76,6 +84,8 @@ Every page that as `@rendermode`:
 @code { ... }
 
 ```
+
+</details>
 
 ### Add a MediaQuery and bind
 
