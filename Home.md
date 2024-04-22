@@ -1,4 +1,6 @@
-BlazorSize is a JavaScript interop library for Blazor that is used to detect the Browser's current size, change in size, and test media queries.
+**An interactive render mode is required. BlazorSize uses event callbacks from the browser's matchMedia API.** 
+
+BlazorSize is an **interactive** component library for Blazor that uses JavaScript interop. BlazorSize is used to detect the Browser's current size, change in size, and test media queries **at runtime**. 
 
 BlazorSize was designed to allow Razor Components to implement adaptive rendering. Handle mobile/desktop rendering changes at runtime with ease and complement your apps CSS media queries with programmatic work flows.
 
@@ -28,8 +30,7 @@ Add a reference to the namespace in your _Imports.razor or at the top of a page.
 
 ### Configure DI
 
-In startup.cs register ResizeListener with the applications service collection.
-
+In Program.cs register ResizeListener with the applications service collection. If you are using the Interactive Auto or Pre-rendering, you must register the service in each Program.cs (Client and Server). 
 
 ```razor
 services.AddMediaQueryService();
@@ -37,24 +38,43 @@ services.AddMediaQueryService();
 
 ## Add the MediaQueryList
 
-Add a MediaQueryList to your application's main layout or root. The MediaQueryList is responsible for communicating with all MediaQuery components in your app. The MediaQueryList component will consolidate redundant media queries and manage resources so that unused event listeners are disposed of properly.
+The MediaQueryList is responsible for communicating with all MediaQuery components in your app. The MediaQueryList component will consolidate redundant media queries and manage resources so that unused event listeners are disposed of properly. Add a MediaQueryList to your application for the following scenarios:
+
+1) Add a MediaQueryList to your application's root interactive component applied by the `@rendermode` parameter.
+
+For example, if the rendermode for the app is specified globally, the rendermode is set on the `<Router ...>` component instance in `App.razor`. Therefore, the MediaQueryList instance should be defined in `Router.razor`, or the root layout component (ex: MainLayout.razor).
+
+App.razor
+```razor
+<Routes @rendermode="InteractiveAuto" />
+```
+
+Routes.razor
+```
+<MediaQueryList>
+    <Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(TestComponents.Pages.Index).Assembly }">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+</MediaQueryList>
+```
+
+2) For per-page / per-component render modes, the MediaQueryList must be added to each component includes a `@rendermode` directive. 
+
+Every page that as `@rendermode`:
 
 ```razor
+@* directives *@
+
 <MediaQueryList>
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <div class="main">
-        <div class="top-row px-4">
-            <a href="http://blazor.net" target="_blank" class="ml-md-auto">About</a>
-        </div>
-
-        <div class="content px-4">
-            @Body
-        </div>
-    </div>
+    ... @* markup *@
+    @* MediaQuery instances *@
 </MediaQueryList>
+
+@code { ... }
+
 ```
 
 ### Add a MediaQuery and bind
